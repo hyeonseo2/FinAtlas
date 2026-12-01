@@ -5005,6 +5005,32 @@
     "achievability_probability": 0.35
   },
   {
+    "condition_id": "0012889_240066_000",
+    "product_id": "0012889_240066",
+    "condition_text": "비대면 가입 시 0.1% 우대",
+    "condition_category": "app_signup",
+    "bonus_rate": 0.1,
+    "difficulty_level": 9,
+    "requires_existing_relationship": false,
+    "requires_recurring_action": false,
+    "is_unclear": false,
+    "is_uncertain_parse": false,
+    "achievability_probability": 0.9
+  },
+  {
+    "condition_id": "0012889_240074_000",
+    "product_id": "0012889_240074",
+    "condition_text": "비대면 가입 시 0.1% 우대",
+    "condition_category": "app_signup",
+    "bonus_rate": 0.1,
+    "difficulty_level": 9,
+    "requires_existing_relationship": false,
+    "requires_recurring_action": false,
+    "is_unclear": false,
+    "is_uncertain_parse": false,
+    "achievability_probability": 0.9
+  },
+  {
     "condition_id": "0013002_BNK1001_002",
     "product_id": "0013002_BNK1001",
     "condition_text": "모바일 가입시 0.1%우대",
