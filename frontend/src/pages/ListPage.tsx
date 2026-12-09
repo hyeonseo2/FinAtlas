@@ -1,299 +1,434 @@
 import { useEffect, useMemo, useState } from "react";
-import { RankedOption, Filters, ProductMeta } from "../types/product";
-import { filterAndSort, getProductGroupCode } from "../lib/filters";
-import { FilterPanel } from "../components/FilterPanel";
-import { ProductTable, type SortKey, type SortDirection } from "../components/ProductTable";
+import { useCatalog, amounts } from "../lib/catalog";
+import { filterAndSort } from "../lib/filters";
+import { FilterPanel, initialFilters } from "../components/FilterPanel";
+import { ProductTable } from "../components/ProductTable";
 import { CompareDrawer } from "../components/CompareDrawer";
-
-type ConditionCatalog = Record<string, string[]>;
-type BankNameMap = Record<string, string>;
-type ProductMap = Record<string, { company_name: string; product_name: string; company_code: string; product_type: string; fin_group_code: string }>;
-type BankNameItem = { name: string; groupCode: string };
-type DisplayOption = RankedOption & {
-  bank_name: string;
-  product_name: string;
-  product_type: string;
-  bonus_condition_count: number;
-};
-
-const initialFilters: Filters = {
-  group: "020000",
-  bank: "",
-  term: "",
-  minBaseRate: "",
-  minMaxRate: "",
-  minExpectedRate: "",
-  productNameQuery: "",
-  productType: "",
-  conditionCategory: [],
-};
-
-const STORAGE_KEY_MONTHLY = "finatlas:list:monthly:v1";
-const STORAGE_KEY_MONTHLY_DEFAULT = 500000;
-const PAGE_SIZE = 20;
-
-function loadMonthly(): number {
-  if (typeof window === "undefined") return STORAGE_KEY_MONTHLY_DEFAULT;
+import { Modal, AmountInput, Icon } from "../components/Controls";
+import { HomePage } from "./HomePage";
+import { DetailPage } from "./DetailPage";
+const storageKey = "finatlas:list:monthly:v1",
+  pageSize = 20;
+const sorting = {
+  expected: "현실금리 높은순",
+  interest: "세전 예상이자 높은순",
+  max: "최고금리 높은순",
+  base: "기본금리 높은순",
+  easy: "우대조건 쉬운순",
+  maturity: "만기예상액 높은순",
+} as const;
+function storedPayment() {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY_MONTHLY);
-    const v = raw ? Number(raw) : NaN;
-    return Number.isFinite(v) && v > 0 ? v : STORAGE_KEY_MONTHLY_DEFAULT;
+    const raw = localStorage.getItem(storageKey);
+    const n = Number(raw);
+    if (raw !== null && Number.isFinite(n) && n >= 0) return n;
   } catch {
-    return 500000;
+    /* Storage is optional. */
   }
+  return 500000;
 }
-
-
-function dedupeRows(rows: RankedOption[]): RankedOption[] {
-  const m = new Map<string, RankedOption>();
-  rows.forEach((r) => {
-    if (!m.has(r.option_id)) m.set(r.option_id, r);
-  });
-  return Array.from(m.values());
+function getRoute() {
+  const [page, query] = location.hash.replace(/^#\/?/, "").split("?");
+  return {
+    page: ["detail", "compare", "guide", "filter"].includes(page) ? page : "",
+    id: new URLSearchParams(query).get("option") ?? "",
+  };
 }
-
-function parseBankCode(productId: string): string {
-  const first = productId.split("_")[0];
-  return first || "-";
-}
-
-function formatBankLabel(productId: string, companyName?: string, companyCode?: string, bankNameMap?: BankNameMap): string {
-  if (companyName && companyName.trim()) return companyName;
-
-  if (companyCode && companyCode.trim() && bankNameMap?.[companyCode]) {
-    return bankNameMap[companyCode];
-  }
-
-  if (companyCode && companyCode.trim()) return `은행코드 ${companyCode}`;
-
-  return `은행코드 ${parseBankCode(productId)}`;
-}
-
-export function ListPage() {
-  const [rows, setRows] = useState<RankedOption[]>([]);
-  const [products, setProducts] = useState<ProductMap>({});
-  const [filters, setFilters] = useState<Filters>(initialFilters);
-  const [sortKey, setSortKey] = useState<SortKey>("interest");
-  const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
-  const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [payment, setPayment] = useState<number>(loadMonthly);
-  const [meta, setMeta] = useState<{ last_success_at?: string; normalized_product_count?: number; normalized_option_count?: number } | null>(null);
-  const [catalog, setCatalog] = useState<ConditionCatalog>({});
-  const [bankCodeMap, setBankCodeMap] = useState<BankNameMap>({});
-  const [bankNames, setBankNames] = useState<BankNameItem[]>([]);
-  const [page, setPage] = useState<number>(1);
-
-  const baseDataPath = `${import.meta.env.BASE_URL}data`;
-
-  useEffect(() => {
-    Promise.all([
-      fetch(`${baseDataPath}/options_500000.json`),
-      fetch(`${baseDataPath}/metadata.json`),
-      fetch(`${baseDataPath}/bonus_conditions.json`),
-      fetch(`${baseDataPath}/products.json`),
-      fetch(`${baseDataPath}/bank_name_map.json`),
-    ])
-      .then(async ([r, m, c, p, b]) => {
-        const [rowsJson, metaJson, conditionsJson, productJson, bankNameMapJson] = await Promise.all([
-          r.json(),
-          m.json(),
-          c.json(),
-          p.json(),
-          b.json(),
-        ]);
-
-        setRows(dedupeRows(rowsJson || []));
-        setMeta(metaJson || null);
-
-        const productMap: ProductMap = {};
-        (productJson || []).forEach((x: ProductMeta) => {
-          if (!x?.product_id) return;
-          productMap[x.product_id] = {
-            company_name: x.company_name || "",
-            product_name: x.product_name || "",
-            company_code: x.company_code || "",
-            product_type: x.product_type || "saving",
-            fin_group_code: x.fin_group_code || "",
-          };
-        });
-        setProducts(productMap);
-
-        const condCatalog: ConditionCatalog = {};
-        (conditionsJson || []).forEach((x: any) => {
-          if (!x?.product_id || !x?.condition_category) return;
-          condCatalog[x.product_id] = [...(condCatalog[x.product_id] || []), String(x.condition_category)];
-        });
-        setCatalog(condCatalog);
-        setBankCodeMap(bankNameMapJson || {});
-
-        const bankNameMapByBank: Map<string, string> = new Map();
-        (productJson || []).forEach((x: ProductMeta) => {
-          const companyName = x.company_name?.trim() || (x.company_code ? bankNameMapJson?.[x.company_code] || "" : "");
-          if (!companyName) return;
-          if (bankNameMapByBank.has(companyName)) return;
-          const groupCode = getProductGroupCode(
-            {
-              company_code: x.company_code || "",
-              company_name: x.company_name || "",
-              product_name: x.product_name || "",
-              product_type: x.product_type || "saving",
-              fin_group_code: x.fin_group_code || "",
-            },
-            bankNameMapJson || {},
-          );
-          bankNameMapByBank.set(companyName, groupCode || "");
-        });
-        const bankNameList = Array.from(bankNameMapByBank.entries())
-          .map(([name, groupCode]) => ({ name, groupCode }))
-          .sort((a, b) => a.name.localeCompare(b.name));
-        setBankNames(bankNameList);
-      })
-      .catch(() => {
-        setRows([]);
-        setProducts({});
-        setMeta(null);
-        setCatalog({});
-        setBankCodeMap({});
-      });
-  }, []);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    window.localStorage.setItem(STORAGE_KEY_MONTHLY, String(payment));
-  }, [payment]);
-
-  useEffect(() => {
-    setPage(1);
-  }, [filters]);
-
-  useEffect(() => {
-    setFilters((prev) => {
-      if (!prev.group || !prev.bank) return prev;
-      const current = bankNames.find((x) => x.name === prev.bank);
-      if (!current || current.groupCode !== prev.group) {
-        return { ...prev, bank: "" };
-      }
-      return prev;
-    });
-  }, [filters.group, bankNames]);
-
-  const terms = useMemo(() => {
-    const s = new Set<number>();
-    rows.forEach((r) => s.add(r.save_term_months));
-    return Array.from(s).sort((a, b) => a - b);
-  }, [rows]);
-
-  const filteredBankNames = useMemo(() => {
-    if (!filters.group) return bankNames.map((x) => x.name).sort((a, b) => a.localeCompare(b));
-    return bankNames.filter((x) => x.groupCode === filters.group).map((x) => x.name).sort((a, b) => a.localeCompare(b));
-  }, [bankNames, filters.group]);
-
-  const filtered = useMemo(
-    () => filterAndSort(rows, filters, sortKey, sortDirection, catalog, products, bankCodeMap),
-    [rows, filters, sortKey, sortDirection, catalog, products, bankCodeMap],
+function Guide() {
+  return (
+    <>
+      <h3>현실금리는 어떻게 계산하나요?</h3>
+      <p>
+        FinAtlas는 공시된 기본금리와 우대조건 문구를 바탕으로 적용 가능한 금리를
+        추정합니다.
+      </p>
+      <div className="explain">
+        <p>
+          <b>
+            기본금리에 조건별 예상 우대금리를 더하고, 공시 최고금리를 상한으로
+            적용합니다.
+          </b>
+        </p>
+      </div>
+      <p>
+        각 우대금리에 해당 조건의 추정 달성 확률을 곱합니다. 조건이 많거나
+        문구가 불명확한 경우, 급여이체·카드 실적 조건이 겹치는 경우에는 추가로
+        낮춰 계산합니다.
+      </p>
+      <h4>세전 예상이자</h4>
+      <p>
+        예금은 일시에 맡긴 금액, 적금은 매달 납입한 금액의 예치 기간을 반영해
+        단리로 추정합니다. 상품별 납입 한도와 가입 자격은 상세의 공시 원문을
+        확인하세요.
+      </p>
+    </>
   );
-
-  const displayRows = useMemo<DisplayOption[]>(() => {
-    return filtered.map((r) => {
-      const pm = products[r.product_id];
-      const bankName = formatBankLabel(r.product_id, pm?.company_name, pm?.company_code, bankCodeMap);
-      return {
-        ...r,
-        bank_name: bankName,
-        product_name: pm?.product_name || "-",
-        product_type: pm?.product_type || "saving",
-        bonus_condition_count: (catalog[r.product_id] || []).filter((x) => x !== "unclear" && x !== "bonus_rate_notice").length,
-      };
-    });
-  }, [filtered, products, catalog, bankCodeMap]);
-
-  const total = displayRows.length;
-  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const safePage = Math.min(page, totalPages);
-  const start = (safePage - 1) * PAGE_SIZE;
-  const end = start + PAGE_SIZE;
-  const pageRows = displayRows.slice(start, end);
-
-  const onSort = (next: SortKey) => {
-    if (next === sortKey) {
-      setSortDirection((prev) => (prev === "desc" ? "asc" : "desc"));
+}
+export function ListPage() {
+  const { catalog, error, retry } = useCatalog();
+  const [filters, setFilters] = useState(initialFilters),
+    [sort, setSort] = useState<keyof typeof sorting>("expected");
+  const [payment, setPayment] = useState(storedPayment),
+    [page, setPage] = useState(1),
+    [selected, setSelected] = useState<string[]>([]);
+  const [route, setRoute] = useState(getRoute);
+  useEffect(() => {
+    const sync = () => setRoute(getRoute());
+    window.addEventListener("popstate", sync);
+    window.addEventListener("hashchange", sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("hashchange", sync);
+    };
+  }, []);
+  useEffect(() => {
+    try {
+      localStorage.setItem(storageKey, String(payment));
+    } catch {
+      /* Browsing with blocked storage still works. */
+    }
+  }, [payment]);
+  useEffect(() => setPage(1), [filters, sort]);
+  function open(next: string) {
+    const target = "#/" + next;
+    if (location.hash === target) return;
+    if (route.page) history.replaceState(history.state, "", target);
+    else history.pushState({ finAtlasModal: true }, "", target);
+    setRoute(getRoute());
+  }
+  function close() {
+    if (history.state?.finAtlasModal) {
+      history.back();
       return;
     }
-    setSortKey(next);
-    setSortDirection("desc");
+    history.replaceState(null, "", "#/home");
+    setRoute(getRoute());
+  }
+  const openDetail = (id: string) =>
+    open("detail?option=" + encodeURIComponent(id));
+  const reset = () => {
+    setFilters(initialFilters);
+    setSort("expected");
+    setPage(1);
   };
-
-  const onPageChange = (next: number) => {
-    if (next < 1 || next > totalPages) return;
-    setPage(next);
-  };
-
-  const onSelect = (row: DisplayOption) => {
-    setSelected((prev) => {
-      const ns = new Set(prev);
-      if (ns.has(row.option_id)) ns.delete(row.option_id);
-      else if (ns.size < 4) ns.add(row.option_id);
-      return ns;
-    });
-  };
-
-  const compare = displayRows.filter((r) => selected.has(r.option_id));
-
-  return (
-    <div>
-      <FilterPanel filters={filters} setFilters={setFilters} terms={terms} bankNames={filteredBankNames} />
-
-      <div className="topline no-wrap" style={{ margin: "12px 0", flexWrap: "wrap", gap: 10 }}>
-        <h3 className="no-wrap">상품 목록 ({filtered.length})</h3>
-        <div className="actions nowrap" style={{ gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-          <label htmlFor="global-monthly" style={{ fontSize: 13, whiteSpace: "nowrap" }}>
-            납입금
-          </label>
-          <input
-            id="global-monthly"
-            type="number"
-            min={10000}
-            step={10000}
-            value={payment}
-            onChange={(e) => setPayment(Number(e.target.value || 0))}
-            style={{ width: 140 }}
-          />
-
-        </div>
-      </div>
-
-      <CompareDrawer rows={compare} visible={compare.length > 0} onClose={() => setSelected(new Set())} paymentAmount={payment} />
-
-      <ProductTable
-        rows={pageRows}
-        sortKey={sortKey}
-        sortDirection={sortDirection}
-        paymentAmount={payment}
-        onSort={onSort}
-        onSelect={onSelect}
-        selected={selected}
-      />
-
-      <div className="topline" style={{ justifyContent: "space-between", marginTop: 10, gap: 10 }}>
-        <small className="muted" style={{ whiteSpace: "nowrap" }}>표시 기준: 납입금 {payment.toLocaleString("ko-KR")}원</small>
-        <div className="actions">
-          <button type="button" onClick={() => setPage(Math.max(1, safePage - 1))} disabled={safePage === 1}>
-            이전
+  function toggle(id: string) {
+    setSelected((ids) =>
+      ids.includes(id)
+        ? ids.filter((x) => x !== id)
+        : ids.length < 4
+          ? [...ids, id]
+          : ids,
+    );
+  }
+  const rows = useMemo(
+    () =>
+      (catalog?.options ?? []).map((r) => {
+        const value = amounts(r, payment);
+        return {
+          ...r,
+          estimated_interest_before_tax: value.interest,
+          estimated_maturity_amount: value.maturity,
+        };
+      }),
+    [catalog, payment],
+  );
+  const filtered = useMemo(
+    () =>
+      catalog
+        ? filterAndSort(
+            rows,
+            filters,
+            sort,
+            "asc",
+            catalog.categoryIndex,
+            catalog.products,
+          )
+        : [],
+    [rows, filters, sort, catalog],
+  );
+  const banks = useMemo(
+    () =>
+      [
+        ...new Set(
+          Object.values(catalog?.products ?? {})
+            .filter((p) => !filters.group || p.fin_group_code === filters.group)
+            .map((p) => p.company_name),
+        ),
+      ].sort((a, b) => a.localeCompare(b, "ko")),
+    [catalog, filters.group],
+  );
+  const terms = useMemo(
+    () =>
+      [
+        ...new Set(
+          catalog ? catalog.options.map((o) => o.save_term_months) : [12],
+        ),
+      ].sort((a, b) => a - b),
+    [catalog],
+  );
+  const selectedRows = selected.flatMap(
+    (id) => rows.find((r) => r.option_id === id) ?? [],
+  );
+  const detail =
+    route.page === "detail"
+      ? rows.find((r) => r.option_id === route.id)
+      : undefined;
+  const variants = detail
+    ? rows
+        .filter((r) => r.product_id === detail.product_id)
+        .sort((a, b) => a.save_term_months - b.save_term_months)
+    : [];
+  const pages = Math.max(1, Math.ceil(filtered.length / pageSize)),
+    current = Math.min(page, pages),
+    start = (current - 1) * pageSize;
+  const stamp = catalog?.metadata.last_success_at;
+  const date = stamp
+    ? new Intl.DateTimeFormat("sv-SE", {
+        timeZone: "Asia/Seoul",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      })
+        .format(new Date(stamp))
+        .replace(/-/g, ".")
+    : "";
+  const num = (v: number) => v.toLocaleString("ko-KR");
+  const panel = (
+    <FilterPanel
+      filters={filters}
+      setFilters={setFilters}
+      terms={terms}
+      banks={banks}
+      reset={reset}
+    />
+  );
+  const loading = (
+    <div className="empty" role="status">
+      {error ? (
+        <>
+          <strong>상품 정보를 불러오지 못했습니다.</strong>
+          <button className="outline" onClick={retry}>
+            다시 불러오기
           </button>
-          <span className="muted" style={{ minWidth: 110, textAlign: "center" }}>
-            {safePage} / {totalPages}
-          </span>
-          <button type="button" onClick={() => setPage(Math.min(totalPages, safePage + 1))} disabled={safePage === totalPages}>
-            다음
-          </button>
-        </div>
-      </div>
-      <p className="note" style={{ marginTop: 8 }}>
-        최근 업데이트: {meta?.last_success_at ? new Date(meta.last_success_at).toLocaleString() : "-"}
-      </p>
-      <p className="note" style={{ marginTop: 4 }}>
-        등록 상품 수: {meta?.normalized_product_count?.toLocaleString() || "-"}개 · 노출 옵션 수: {meta?.normalized_option_count?.toLocaleString() || "-"}개
-      </p>
+        </>
+      ) : (
+        <p>공시 데이터를 불러오는 중입니다.</p>
+      )}
     </div>
+  );
+  const modalTitle =
+    route.page === "compare"
+      ? `선택 상품 비교 (${selected.length}/4)`
+      : route.page === "detail"
+        ? "상품 상세"
+        : route.page === "filter"
+          ? "검색 조건"
+          : "현실금리 산정 기준";
+  return (
+    <>
+      <HomePage
+        catalog={catalog}
+        date={date}
+        count={selected.length}
+        open={open}
+      />
+      <main className="wrap content" id="explore">
+        <aside className="panel filters">{panel}</aside>
+        <section className="list">
+          <div className="listinghead">
+            <h2>
+              상품 목록{" "}
+              <span className="num" aria-live="polite">
+                {catalog ? num(filtered.length) + "개 옵션" : ""}
+              </span>
+            </h2>
+            <div className="listcontrols">
+              <AmountInput
+                id="global-monthly"
+                label={
+                  filters.productType === "deposit"
+                    ? "일시 납입금"
+                    : filters.productType === "saving"
+                      ? "월 납입금"
+                      : "계산 납입금"
+                }
+                amount={payment}
+                onChange={setPayment}
+              />
+              <button className="mobilefilter" onClick={() => open("filter")}>
+                <Icon name="sliders" />
+                검색 조건
+              </button>
+            </div>
+          </div>
+          <div className="panel resultbox" aria-busy={!catalog && !error}>
+            <div className="resulthead">
+              <div className="types" role="group" aria-label="상품 유형">
+                {(
+                  [
+                    ["", "전체"],
+                    ["saving", "적금"],
+                    ["deposit", "예금"],
+                  ] as const
+                ).map(([value, text]) => (
+                  <button
+                    key={value}
+                    aria-pressed={filters.productType === value}
+                    onClick={() =>
+                      setFilters((f) => ({ ...f, productType: value }))
+                    }
+                  >
+                    {text}
+                  </button>
+                ))}
+              </div>
+              <div className="select ratebtn">
+                <select
+                  className="control"
+                  aria-label="정렬 기준"
+                  value={sort}
+                  onChange={(e) =>
+                    setSort(e.target.value as keyof typeof sorting)
+                  }
+                >
+                  {Object.entries(sorting).map(([k, v]) => (
+                    <option key={k} value={k}>
+                      {v}
+                    </option>
+                  ))}
+                </select>
+                <Icon name="down" />
+              </div>
+            </div>
+            {!catalog ? (
+              loading
+            ) : filtered.length ? (
+              <ProductTable
+                rows={filtered.slice(start, start + pageSize)}
+                selected={selected}
+                toggle={toggle}
+                open={openDetail}
+              />
+            ) : (
+              <div className="empty">
+                <strong>조건에 맞는 상품이 없습니다.</strong>
+                <p>검색어나 필터를 조정해 보세요.</p>
+                <button className="outline" onClick={reset}>
+                  검색 조건 초기화
+                </button>
+              </div>
+            )}
+          </div>
+          <div className="flowfoot">
+            {filtered.length > 0 && (
+              <div className="pages">
+                <span className="secondary">
+                  {num(start + 1)}–
+                  {num(Math.min(start + pageSize, filtered.length))} /{" "}
+                  {num(filtered.length)}개 옵션
+                </span>
+                <div className="pageleft">
+                  <button
+                    disabled={current === 1}
+                    onClick={() => {
+                      setPage(current - 1);
+                      document.getElementById("explore")?.scrollIntoView();
+                    }}
+                  >
+                    이전
+                  </button>
+                  <span>
+                    {current} / {pages}
+                  </span>
+                  <button
+                    disabled={current === pages}
+                    onClick={() => {
+                      setPage(current + 1);
+                      document.getElementById("explore")?.scrollIntoView();
+                    }}
+                  >
+                    다음
+                  </button>
+                </div>
+              </div>
+            )}
+            <div className="hintline">
+              <Icon name="info" />
+              <span>
+                현실금리는 공개된 우대조건을 반영한 추정치입니다. 예상이자는
+                예금은 일시납, 적금은 월납 기준으로 계산합니다.{" "}
+                <button className="linkish" onClick={() => open("guide")}>
+                  산정 기준 보기
+                </button>
+              </span>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <div className="wrap">
+          <b>FinAtlas</b>
+          <span>
+            금융감독원 금융상품통합비교공시 {date && "· " + date + " 기준"}
+          </span>
+        </div>
+      </footer>
+      {selected.length > 0 && !route.page && (
+        <div className="comparebar">
+          <span>{selected.length} / 4개 선택</span>
+          <button onClick={() => open("compare")}>선택 상품 비교</button>
+        </div>
+      )}
+      {route.page && (
+        <Modal kind={route.page} title={modalTitle} onClose={close}>
+          {route.page === "filter" && (
+            <>
+              {panel}
+              <div className="dialogactions">
+                <button className="outline" onClick={reset}>
+                  초기화
+                </button>
+                <button className="primary" onClick={close}>
+                  결과 보기
+                </button>
+              </div>
+            </>
+          )}
+          {route.page === "compare" && (
+            <CompareDrawer
+              rows={selectedRows}
+              payment={payment}
+              catalog={catalog}
+              remove={toggle}
+              open={openDetail}
+              close={close}
+            />
+          )}
+          {route.page === "guide" && <Guide />}
+          {route.page === "detail" &&
+            (!catalog ? (
+              loading
+            ) : detail ? (
+              <DetailPage
+                row={detail}
+                variants={variants}
+                catalog={catalog}
+                payment={payment}
+                updatePayment={setPayment}
+                open={openDetail}
+                selected={selected}
+                toggle={toggle}
+              />
+            ) : (
+              <div className="empty">
+                <strong>해당 상품 옵션을 찾을 수 없습니다.</strong>
+                <button className="primary" onClick={close}>
+                  상품 목록으로
+                </button>
+              </div>
+            ))}
+        </Modal>
+      )}
+    </>
   );
 }

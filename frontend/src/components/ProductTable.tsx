@@ -1,189 +1,153 @@
-import { RankedOption } from "../types/product";
+import type { CSSProperties } from "react";
+import { bankLabel, productType, type Option } from "../lib/catalog";
 import { fmtRate, fmtMoney } from "../lib/format";
-import { DifficultyBadge } from "./DifficultyBadge";
-import { expectedInterestByProductType, maturityAmount } from "../lib/calc";
-
-type DisplayOption = RankedOption & {
-  bank_name: string;
-  product_name: string;
-  product_type: string;
-  bonus_condition_count: number;
-};
-
-export type SortKey = "interest" | "expected" | "max" | "base" | "easy" | "conditions" | "maturity";
-export type SortDirection = "asc" | "desc";
-
-const SORT_LABELS: Record<SortKey, string> = {
-  interest: "예상이자",
-  expected: "현실금리",
-  max: "최고금리",
-  base: "기본금리",
-  easy: "난이도 쉬움순",
-  conditions: "조건 적은순",
-  maturity: "만기예상액",
-};
-
-
-function productTypeLabel(v?: string): string {
-  if (v === "deposit") return "예금";
-  return "적금";
-}
-
-function renderProductNameWithParen(name?: string) {
-  const raw = (name || "-").trim();
-  if (!raw || raw === "-") return <>{raw}</>;
-  const parts = raw.split(/(\([^\)]*\))/g).filter((x) => x.length > 0);
+import { Icon } from "./Controls";
+const banks = [
+  ["카카오", "K", "#ffed96", "#564219"],
+  ["경남", "BNK", "#f8e8e5", "#a63d35"],
+  ["부산", "BNK", "#f8e8e5", "#a63d35"],
+  ["전북", "JB", "#e4eee5", "#265d42"],
+  ["광주", "JB", "#e4eee5", "#265d42"],
+  ["산업", "KDB", "#e4eafa", "#355ba0"],
+  ["농협", "NH", "#e5f1e4", "#327041"],
+  ["신한", "SH", "#e4ecfb", "#335a9d"],
+  ["우리", "W", "#e1f1f6", "#257294"],
+  ["국민", "KB", "#f7edcf", "#76611c"],
+  ["기업", "IBK", "#e5eefb", "#345d91"],
+  ["제주", "제주", "#e2eee6", "#346c4a"],
+  ["토스", "T", "#e4edfb", "#345f9a"],
+  ["하나", "H", "#dff0e9", "#267051"],
+];
+function Name({ row, open }: { row: Option; open: (id: string) => void }) {
+  const name = bankLabel(row.product);
+  const match = banks.find(([k]) => name.includes(k));
+  const style = match
+    ? ({ "--mc": match[2], "--mi": match[3] } as CSSProperties)
+    : undefined;
   return (
-    <>
-      {parts.map((part, idx) => (
-        /\([^\)]*\)/.test(part) ? (
-          <span key={idx} className="paren-nowrap">{part}</span>
-        ) : (
-          <span key={idx}>{part}</span>
-        )
-      ))}
-    </>
+    <button className="rowname" onClick={() => open(row.option_id)}>
+      <span aria-hidden="true" className="bankmark" style={style}>
+        {match?.[1] ?? name.slice(0, 2)}
+      </span>
+      <span>
+        <strong className="producttitle">{row.product.product_name}</strong>
+        <span className="secondary">
+          {name} · {productType(row.product)} · {row.save_term_months}개월
+        </span>
+      </span>
+    </button>
   );
 }
-
+function Rate({ row }: { row: Option }) {
+  return (
+    <span className="real val">
+      {row.expected_rate.toFixed(2)}
+      <small>%</small>
+    </span>
+  );
+}
 export function ProductTable({
   rows,
   selected,
-  paymentAmount,
-  onSelect,
-  sortKey,
-  sortDirection,
-  onSort,
+  toggle,
+  open,
 }: {
-  rows: DisplayOption[];
-  selected: Set<string>;
-  paymentAmount: number;
-  onSelect: (r: DisplayOption) => void;
-  sortKey: SortKey;
-  sortDirection: SortDirection;
-  onSort: (key: SortKey) => void;
+  rows: Option[];
+  selected: string[];
+  toggle: (id: string) => void;
+  open: (id: string) => void;
 }) {
-  const arrow = (key: SortKey) => (sortKey === key ? (sortDirection === "desc" ? " ▼" : " ▲") : "");
-  const goDetail = (optionId: string) => {
-    window.location.hash = `#/detail?option=${optionId}`;
-  };
-
-  const HeaderButton = ({
-    keyName,
-    label,
-    disabled = false,
-    onClick,
-  }: {
-    keyName: SortKey | "none";
-    label: string;
-    disabled?: boolean;
-    onClick: () => void;
-  }) => (
-    <button
-      type="button"
-      className={`sortable ${keyName === sortKey ? "active" : ""} ${disabled ? "disabled" : ""}`}
-      onClick={onClick}
-      disabled={disabled}
-      title={disabled ? "해당 컬럼은 정렬 미지원" : undefined}
-    >
-      {label}
-      {keyName !== "none" ? arrow(keyName as SortKey) : ""}
-    </button>
+  const checkbox = (r: Option) => (
+    <input
+      className="cb"
+      type="checkbox"
+      aria-label={
+        r.product.product_name + " " + r.save_term_months + "개월 비교"
+      }
+      checked={selected.includes(r.option_id)}
+      disabled={selected.length >= 4 && !selected.includes(r.option_id)}
+      onChange={() => toggle(r.option_id)}
+    />
   );
-
   return (
-    <div className="card table-wrap">
-      <table className="product-list-table">
+    <>
+      <table className="table">
         <thead>
           <tr>
-            <th className="col-compare">비교</th>
-            <th>금융사</th>
-            <th>상품명</th>
-            <th>
-              <HeaderButton keyName="none" label="기간" disabled onClick={() => {}} />
+            <th className="selcol">
+              <span className="sr">비교 선택</span>
             </th>
-            <th>
-              <HeaderButton keyName="base" label="기본금리" onClick={() => onSort("base")} />
+            <th className="namecol">상품명 · 금융사</th>
+            <th>현실금리</th>
+            <th>기본 / 최고금리</th>
+            <th>세전 예상이자</th>
+            <th className="morecol">
+              <span className="sr">상세 보기</span>
             </th>
-            <th>
-              <HeaderButton keyName="max" label="최고금리" onClick={() => onSort("max")} />
-            </th>
-            <th>
-              <HeaderButton keyName="expected" label={SORT_LABELS.expected} onClick={() => onSort("expected")} />
-            </th>
-            <th>
-              <HeaderButton keyName="easy" label="난이도" onClick={() => onSort("easy")} />
-            </th>
-            <th>
-              <HeaderButton keyName="interest" label={SORT_LABELS.interest} onClick={() => onSort("interest")} />
-            </th>
-                        <th className="col-maturity">
-              <HeaderButton keyName="maturity" label="만기예상액" onClick={() => onSort("maturity")} />
-            </th>
-            <th className="col-detail">상세</th>
           </tr>
         </thead>
         <tbody>
-          {rows.map((r) => {
-            const interest = expectedInterestByProductType(paymentAmount, r.expected_rate, r.save_term_months, r.product_type);
-            const maturity = maturityAmount(paymentAmount, r.save_term_months, interest, r.product_type);
-            const isSelected = selected.has(r.option_id);
-            return (
-              <tr
-                key={r.option_id}
-                className={isSelected ? "selected-row" : undefined}
-              >
-                <td className="col-compare">
-                  <input
-                    className="pretty-check compare-check"
-                    type="checkbox"
-                    checked={isSelected}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                    }}
-                    onChange={(e) => {
-                      e.stopPropagation();
-                      onSelect(r);
-                    }}
-                    aria-label={`비교에 추가: ${r.product_name || r.bank_name || "상품"}`}
-                  />
-                </td>
-                <td className="bank-cell">{r.bank_name || "-"}</td>
-                <td className="product-cell product-cell-linebreak">
-                  <span className={`product-type-label ${r.product_type === "deposit" ? "ptype-deposit" : "ptype-saving"}`}>
-                    {productTypeLabel(r.product_type)}
-                  </span>
-                  <span className="product-cell-name">{renderProductNameWithParen(r.product_name || "-")}</span>
-                </td>
-                <td>{r.save_term_months}개월</td>
-                <td className="nowrap-cell">{fmtRate(r.base_rate)}</td>
-                <td className="nowrap-cell">{fmtRate(r.max_rate)}</td>
-                <td className="nowrap-cell">{fmtRate(r.expected_rate)}</td>
-                <td className="nowrap-cell">
-                  <DifficultyBadge score={r.difficulty_score} />
-                </td>
-                <td className="money-strong nowrap-cell">{fmtMoney(interest)}</td>
-                <td className="money nowrap-cell col-maturity">{fmtMoney(maturity)}</td>
-                <td className="nowrap-cell action-col-cell col-detail">
-                  <button
-                    type="button"
-                    className="table-action-btn table-action-icon-btn"
-                    aria-label={`상세 보기: ${r.product_name || r.bank_name || "상품"}`}
-                    title="상세 보기"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      goDetail(r.option_id);
-                    }}
-                  >
-                    🔍
-                  </button>
-                </td>
-              </tr>
-            );
-          })}
+          {rows.map((r) => (
+            <tr
+              key={r.option_id}
+              className={selected.includes(r.option_id) ? "chosen" : ""}
+            >
+              <td className="selcol">{checkbox(r)}</td>
+              <td className="namecol">
+                <Name row={r} open={open} />
+              </td>
+              <td>
+                <Rate row={r} />
+              </td>
+              <td className="rangelabel val">
+                {fmtRate(r.base_rate)} / {fmtRate(r.max_rate)}
+              </td>
+              <td className="val cash">
+                {fmtMoney(r.estimated_interest_before_tax)}
+              </td>
+              <td className="morecol">
+                <button
+                  className="more"
+                  onClick={() => open(r.option_id)}
+                  aria-label={r.product.product_name + " 상세 보기"}
+                >
+                  <Icon name="right" />
+                </button>
+              </td>
+            </tr>
+          ))}
         </tbody>
       </table>
-    </div>
+      <div className="mcard">
+        {rows.map((r) => (
+          <article
+            key={r.option_id}
+            className={
+              "mobile-row " + (selected.includes(r.option_id) ? "chosen" : "")
+            }
+          >
+            <div className="mhead">
+              <Name row={r} open={open} />
+              {checkbox(r)}
+            </div>
+            <div className="mstats">
+              <div>
+                <span className="secondary">현실금리</span>
+                <Rate row={r} />
+              </div>
+              <div>
+                <span className="secondary">세전 예상이자</span>
+                <span className="cash val">
+                  {fmtMoney(r.estimated_interest_before_tax)}
+                </span>
+              </div>
+            </div>
+            <p className="mrates">
+              기본 {fmtRate(r.base_rate)} · 최고 {fmtRate(r.max_rate)}
+            </p>
+          </article>
+        ))}
+      </div>
+    </>
   );
 }
-

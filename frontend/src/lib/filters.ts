@@ -33,15 +33,15 @@ function hasBonusCategoryInProduct(rowProductId: string, categories: string[], c
 
 export type SortDirection = "asc" | "desc";
 
-export function filterAndSort(
-  rows: RankedOption[],
+export function filterAndSort<T extends RankedOption>(
+  rows: T[],
   filters: Filters,
   sortKey: "interest" | "expected" | "max" | "base" | "easy" | "conditions" | "maturity",
   sortDirection: SortDirection,
   conditionCatalog: Record<string, string[]> = {},
   productMap: Record<string, BankLikeProduct> = {},
   bankNameMap: Record<string, string> = {},
-): RankedOption[] {
+): T[] {
   const result = rows.filter((o) => {
     if (!hasBankGroupFilter(filters.group, productMap[o.product_id], bankNameMap)) return false;
     const pm = productMap[o.product_id];
@@ -55,8 +55,8 @@ export function filterAndSort(
     const minBase = filters.minBaseRate ? Number(filters.minBaseRate) : -Infinity;
     const minMax = filters.minMaxRate ? Number(filters.minMaxRate) : -Infinity;
     const minExp = filters.minExpectedRate ? Number(filters.minExpectedRate) : -Infinity;
-    if (o.base_rate != null && o.base_rate < minBase) return false;
-    if (o.max_rate != null && o.max_rate < minMax) return false;
+    if (filters.minBaseRate && (o.base_rate == null || o.base_rate < minBase)) return false;
+    if (filters.minMaxRate && (o.max_rate == null || o.max_rate < minMax)) return false;
     if (o.expected_rate < minExp) return false;
 
     if (filters.productNameQuery) {

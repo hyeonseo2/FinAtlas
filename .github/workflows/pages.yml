@@ -12,6 +12,10 @@ on:
       - 'data/**'
       - 'docs/**'
       - 'README.md'
+  workflow_run:
+    workflows: ["Update finatlas savings data"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -28,6 +32,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     outputs:
       artifact_name: pages
@@ -35,6 +40,9 @@ jobs:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The collector pushes the data commit after its run has started.
+          ref: ${{ github.event_name == 'workflow_run' && 'refs/heads/main' || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -43,7 +51,7 @@ jobs:
         env:
           GITHUB_PAGES_BASE: /${{ github.event.repository.name }}/
         run: |
-          npm install
+          npm ci
           npm run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

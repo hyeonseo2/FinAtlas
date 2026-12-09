@@ -6,5 +6,6 @@ const githubBase = process.env.GITHUB_PAGES_BASE || (repoName ? `/${repoName}/` 
 
 export default defineConfig({
   base: githubBase,
+  resolve: { extensions: [".tsx", ".ts", ".jsx", ".js", ".mjs", ".json"] },
   plugins: [react()],
 });
