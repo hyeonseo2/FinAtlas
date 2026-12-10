@@ -1,7 +1,7 @@
 {
   "result": {
     "prdt_div": "S",
-    "total_count": 278,
+    "total_count": 277,
     "max_page_no": 3,
     "now_page_no": 1,
     "err_cd": "000",
@@ -1686,9 +1686,9 @@
         "join_member": "개인 및 법인고객",
         "etc_note": ".",
         "max_limit": null,
-        "dcls_strt_day": "20261201",
+        "dcls_strt_day": "20261209",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612010840"
+        "fin_co_subm_day": "202612091259"
       },
       {
         "dcls_month": "202611",
@@ -1703,9 +1703,9 @@
         "join_member": "개인 및 법인고객",
         "etc_note": ".",
         "max_limit": null,
-        "dcls_strt_day": "20261201",
+        "dcls_strt_day": "20261209",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612010840"
+        "fin_co_subm_day": "202612091259"
       }
     ],
     "optionList": [
