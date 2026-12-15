@@ -20,9 +20,9 @@
         "join_member": "만19세 이상 내국인(법인불가)",
         "etc_note": "SB톡톡플러스 비로그인서비스로 신규가입 시",
         "max_limit": null,
-        "dcls_strt_day": "20261127",
+        "dcls_strt_day": "20261214",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202611270950"
+        "fin_co_subm_day": "202612140913"
       },
       {
         "dcls_month": "202611",
@@ -37,9 +37,9 @@
         "join_member": "제한없음",
         "etc_note": "인터넷뱅킹, SB톡톡플러스 로그인 시",
         "max_limit": null,
-        "dcls_strt_day": "20261127",
+        "dcls_strt_day": "20261214",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202611270950"
+        "fin_co_subm_day": "202612140913"
       },
       {
         "dcls_month": "202611",
@@ -258,9 +258,9 @@
         "join_member": "비거주 외국인 외 제한없음",
         "etc_note": "-65세 이상 거주자로서 [기초연금법] 제2조 제2호에 따른 기초연금 수급자 비과세 종합저축 5,000만원 가능",
         "max_limit": null,
-        "dcls_strt_day": "20260921",
+        "dcls_strt_day": "20261214",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202609211300"
+        "fin_co_subm_day": "202612140854"
       },
       {
         "dcls_month": "202611",
@@ -275,9 +275,9 @@
         "join_member": "비거주 외국인 외 제한없음",
         "etc_note": "-65세 이상 거주자로서 [기초연금법] 제2조 제2호에 따른 기초연금 수급자 비과세 종합저축 5,000만원 가능",
         "max_limit": null,
-        "dcls_strt_day": "20260921",
+        "dcls_strt_day": "20261214",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202609211300"
+        "fin_co_subm_day": "202612140854"
       },
       {
         "dcls_month": "202611",
@@ -309,9 +309,9 @@
         "join_member": "비거주 외국인 외 제한없음",
         "etc_note": "-65세 이상 거주자로서 [기초연금법] 제2조 제2호에 따른 기초연금 수급자 비과세 종합저축 5,000만원 가능",
         "max_limit": null,
-        "dcls_strt_day": "20260921",
+        "dcls_strt_day": "20261214",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202609211300"
+        "fin_co_subm_day": "202612140854"
       },
       {
         "dcls_month": "202611",
@@ -326,9 +326,9 @@
         "join_member": "비거주 외국인 외 제한없음",
         "etc_note": "-65세 이상 거주자로서 [기초연금법] 제2조 제2호에 따른 기초연금 수급자 비과세 종합저축 5,000만원 가능",
         "max_limit": null,
-        "dcls_strt_day": "20260921",
+        "dcls_strt_day": "20261214",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202609211300"
+        "fin_co_subm_day": "202612140854"
       },
       {
         "dcls_month": "202611",
@@ -343,9 +343,9 @@
         "join_member": "비거주 외국인 외 제한없음",
         "etc_note": "-65세 이상 거주자로서 [기초연금법] 제2조 제2호에 따른 기초연금 수급자 비과세 종합저축 5,000만원 가능",
         "max_limit": null,
-        "dcls_strt_day": "20260921",
+        "dcls_strt_day": "20261214",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202609211300"
+        "fin_co_subm_day": "202612140854"
       },
       {
         "dcls_month": "202611",
@@ -2347,8 +2347,8 @@
         "rsrv_type": "S",
         "rsrv_type_nm": "정액적립식",
         "save_trm": "12",
-        "intr_rate": 3.5,
-        "intr_rate2": 3.5
+        "intr_rate": 3.8,
+        "intr_rate2": 3.8
       },
       {
         "dcls_month": "202611",
@@ -2359,8 +2359,8 @@
         "rsrv_type": "S",
         "rsrv_type_nm": "정액적립식",
         "save_trm": "24",
-        "intr_rate": 3.6,
-        "intr_rate2": 3.6
+        "intr_rate": 3.9,
+        "intr_rate2": 3.9
       },
       {
         "dcls_month": "202611",
@@ -2371,8 +2371,8 @@
         "rsrv_type": "S",
         "rsrv_type_nm": "정액적립식",
         "save_trm": "36",
-        "intr_rate": 3.7,
-        "intr_rate2": 3.7
+        "intr_rate": 4,
+        "intr_rate2": 4
       },
       {
         "dcls_month": "202611",
@@ -2383,8 +2383,8 @@
         "rsrv_type": "S",
         "rsrv_type_nm": "정액적립식",
         "save_trm": "12",
-        "intr_rate": 3.5,
-        "intr_rate2": 3.5
+        "intr_rate": 3.8,
+        "intr_rate2": 3.8
       },
       {
         "dcls_month": "202611",
@@ -2395,8 +2395,8 @@
         "rsrv_type": "S",
         "rsrv_type_nm": "정액적립식",
         "save_trm": "24",
-        "intr_rate": 3.6,
-        "intr_rate2": 3.6
+        "intr_rate": 3.9,
+        "intr_rate2": 3.9
       },
       {
         "dcls_month": "202611",
@@ -2407,8 +2407,8 @@
         "rsrv_type": "S",
         "rsrv_type_nm": "정액적립식",
         "save_trm": "36",
-        "intr_rate": 3.7,
-        "intr_rate2": 3.7
+        "intr_rate": 4,
+        "intr_rate2": 4
       },
       {
         "dcls_month": "202611",
@@ -2443,8 +2443,8 @@
         "rsrv_type": "S",
         "rsrv_type_nm": "정액적립식",
         "save_trm": "12",
-        "intr_rate": 3.5,
-        "intr_rate2": 3.5
+        "intr_rate": 3.8,
+        "intr_rate2": 3.8
       },
       {
         "dcls_month": "202611",
@@ -2455,8 +2455,8 @@
         "rsrv_type": "S",
         "rsrv_type_nm": "정액적립식",
         "save_trm": "24",
-        "intr_rate": 3.6,
-        "intr_rate2": 3.6
+        "intr_rate": 3.9,
+        "intr_rate2": 3.9
       },
       {
         "dcls_month": "202611",
@@ -2467,8 +2467,8 @@
         "rsrv_type": "S",
         "rsrv_type_nm": "정액적립식",
         "save_trm": "36",
-        "intr_rate": 3.7,
-        "intr_rate2": 3.7
+        "intr_rate": 4,
+        "intr_rate2": 4
       },
       {
         "dcls_month": "202611",
@@ -2479,8 +2479,8 @@
         "rsrv_type": "S",
         "rsrv_type_nm": "정액적립식",
         "save_trm": "12",
-        "intr_rate": 3.5,
-        "intr_rate2": 3.5
+        "intr_rate": 3.8,
+        "intr_rate2": 3.8
       },
       {
         "dcls_month": "202611",
@@ -2491,8 +2491,8 @@
         "rsrv_type": "S",
         "rsrv_type_nm": "정액적립식",
         "save_trm": "24",
-        "intr_rate": 3.6,
-        "intr_rate2": 3.6
+        "intr_rate": 3.9,
+        "intr_rate2": 3.9
       },
       {
         "dcls_month": "202611",
@@ -2503,8 +2503,8 @@
         "rsrv_type": "S",
         "rsrv_type_nm": "정액적립식",
         "save_trm": "36",
-        "intr_rate": 3.7,
-        "intr_rate2": 3.7
+        "intr_rate": 4,
+        "intr_rate2": 4
       },
       {
         "dcls_month": "202611",
@@ -2515,8 +2515,8 @@
         "rsrv_type": "S",
         "rsrv_type_nm": "정액적립식",
         "save_trm": "12",
-        "intr_rate": 3.5,
-        "intr_rate2": 3.5
+        "intr_rate": 3.8,
+        "intr_rate2": 3.8
       },
       {
         "dcls_month": "202611",
@@ -2527,8 +2527,8 @@
         "rsrv_type": "S",
         "rsrv_type_nm": "정액적립식",
         "save_trm": "24",
-        "intr_rate": 3.6,
-        "intr_rate2": 3.6
+        "intr_rate": 3.9,
+        "intr_rate2": 3.9
       },
       {
         "dcls_month": "202611",
@@ -2539,8 +2539,8 @@
         "rsrv_type": "S",
         "rsrv_type_nm": "정액적립식",
         "save_trm": "36",
-        "intr_rate": 3.7,
-        "intr_rate2": 3.7
+        "intr_rate": 4,
+        "intr_rate2": 4
       },
       {
         "dcls_month": "202611",

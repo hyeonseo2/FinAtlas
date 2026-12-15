@@ -970,11 +970,11 @@
         "spcl_cnd": "없음",
         "join_deny": "1",
         "join_member": "제한없음",
-        "etc_note": "1. 최소가입금액: 10만원이상\n2. 정기예금 12개월 초과 시 : 3.70%, 24개월 초과 시 : 3.50% (정기예금 12개월만 4.20% 적용)",
+        "etc_note": "1. 최소가입금액: 10만원이상\n2. 정기예금 12개월 초과 시 : 3.70%, 24개월 초과 시 : 3.50% (정기예금 12개월만 4.15% 적용)",
         "max_limit": null,
-        "dcls_strt_day": "20261201",
+        "dcls_strt_day": "20261215",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612010726"
+        "fin_co_subm_day": "202612150733"
       },
       {
         "dcls_month": "202611",
@@ -5316,8 +5316,8 @@
         "intr_rate_type": "S",
         "intr_rate_type_nm": "단리",
         "save_trm": "12",
-        "intr_rate": 4.2,
-        "intr_rate2": 4.2
+        "intr_rate": 4.15,
+        "intr_rate2": 4.15
       },
       {
         "dcls_month": "202611",
@@ -5376,8 +5376,8 @@
         "intr_rate_type": "M",
         "intr_rate_type_nm": "복리",
         "save_trm": "12",
-        "intr_rate": 4.2,
-        "intr_rate2": 4.2
+        "intr_rate": 4.15,
+        "intr_rate2": 4.15
       },
       {
         "dcls_month": "202611",
