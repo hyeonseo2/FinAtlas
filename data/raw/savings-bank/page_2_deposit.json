@@ -3,7 +3,7 @@
     "prdt_div": "D",
     "total_count": 396,
     "max_page_no": 4,
-    "now_page_no": 1,
+    "now_page_no": 2,
     "err_cd": "000",
     "err_msg": "정상",
     "baseList": [
@@ -887,9 +887,9 @@
         "join_member": "제한없음",
         "etc_note": "보호금융상품 1인당 최고 1억원,",
         "max_limit": 2000000000,
-        "dcls_strt_day": "20261221",
+        "dcls_strt_day": "20261223",
         "dcls_end_day": "20270131",
-        "fin_co_subm_day": "202612211300"
+        "fin_co_subm_day": "202612231103"
       },
       {
         "dcls_month": "202612",
@@ -904,9 +904,9 @@
         "join_member": "제한없음",
         "etc_note": "보호금융상품 1인당 최고 2억원,",
         "max_limit": 2000000000,
-        "dcls_strt_day": "20261221",
+        "dcls_strt_day": "20261223",
         "dcls_end_day": "20270131",
-        "fin_co_subm_day": "202612211300"
+        "fin_co_subm_day": "202612231103"
       },
       {
         "dcls_month": "202612",
@@ -5356,8 +5356,8 @@
         "intr_rate_type": "S",
         "intr_rate_type_nm": "단리",
         "save_trm": "12",
-        "intr_rate": 4.2,
-        "intr_rate2": 4.2
+        "intr_rate": 4.21,
+        "intr_rate2": 4.21
       },
       {
         "dcls_month": "202612",
@@ -5366,8 +5366,8 @@
         "intr_rate_type": "M",
         "intr_rate_type_nm": "복리",
         "save_trm": "12",
-        "intr_rate": 4.2,
-        "intr_rate2": 4.2
+        "intr_rate": 4.21,
+        "intr_rate2": 4.21
       },
       {
         "dcls_month": "202612",
@@ -5376,8 +5376,8 @@
         "intr_rate_type": "S",
         "intr_rate_type_nm": "단리",
         "save_trm": "12",
-        "intr_rate": 4.2,
-        "intr_rate2": 4.2
+        "intr_rate": 4.21,
+        "intr_rate2": 4.21
       },
       {
         "dcls_month": "202612",
@@ -5386,8 +5386,8 @@
         "intr_rate_type": "M",
         "intr_rate_type_nm": "복리",
         "save_trm": "12",
-        "intr_rate": 4.2,
-        "intr_rate2": 4.2
+        "intr_rate": 4.21,
+        "intr_rate2": 4.21
       },
       {
         "dcls_month": "202612",

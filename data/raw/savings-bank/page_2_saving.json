@@ -880,16 +880,16 @@
         "fin_prdt_cd": "310012",
         "kor_co_nm": "청주저축은행",
         "fin_prdt_nm": "단비 정기적금",
-        "join_way": "영업점,인터넷,스마트폰",
+        "join_way": "영업점",
         "mtrt_int": "1개월이내 : 만기시 동일상품 동일계약기간의 신규 약정금리\n1개월초과 : 보통예금이율",
         "spcl_cnd": "없음",
         "join_deny": "1",
         "join_member": "제한없음",
         "etc_note": "상품 문의 ☎ 043-256-9114",
         "max_limit": null,
-        "dcls_strt_day": "20261221",
+        "dcls_strt_day": "20261222",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612211300"
+        "fin_co_subm_day": "202612221657"
       },
       {
         "dcls_month": "202612",
@@ -1448,9 +1448,9 @@
         "join_member": "제한없음",
         "etc_note": "계약금액 1만원이상(월부금제한없음)",
         "max_limit": null,
-        "dcls_strt_day": "20261221",
+        "dcls_strt_day": "20261223",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612211300"
+        "fin_co_subm_day": "202612230805"
       },
       {
         "dcls_month": "202612",
@@ -1465,9 +1465,9 @@
         "join_member": "제한없음",
         "etc_note": "계약금액 1만원이상(초입금 납입한도금액내 자유불입.단 2회차부터는 매월 입금합계액이 가입한도의 10/100 초과할수 없음)",
         "max_limit": null,
-        "dcls_strt_day": "20261221",
+        "dcls_strt_day": "20261223",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612211300"
+        "fin_co_subm_day": "202612230805"
       },
       {
         "dcls_month": "202612",
@@ -1482,9 +1482,9 @@
         "join_member": "제한없음",
         "etc_note": "계약금액 1만원이상(월부금제한없음)",
         "max_limit": null,
-        "dcls_strt_day": "20261221",
+        "dcls_strt_day": "20261223",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612211300"
+        "fin_co_subm_day": "202612230805"
       },
       {
         "dcls_month": "202612",
@@ -1499,9 +1499,9 @@
         "join_member": "제한없음",
         "etc_note": "계약금액 1만원이상(초입금 납입한도금액내 자유불입.단 2회차부터는 매월 입금합계액이 가입한도의 10/100 초과할수 없음)",
         "max_limit": null,
-        "dcls_strt_day": "20261221",
+        "dcls_strt_day": "20261223",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612211300"
+        "fin_co_subm_day": "202612230805"
       },
       {
         "dcls_month": "202612",
@@ -1516,9 +1516,9 @@
         "join_member": "만19세 이상, 실명의 내국인(개인)",
         "etc_note": "계약금액 1만원이상(월부금제한없음)",
         "max_limit": null,
-        "dcls_strt_day": "20261221",
+        "dcls_strt_day": "20261223",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612211300"
+        "fin_co_subm_day": "202612230805"
       },
       {
         "dcls_month": "202612",
@@ -1533,9 +1533,9 @@
         "join_member": "만19세 이상, 실명의 내국인(개인)",
         "etc_note": "계약금액 1만원이상(초입금 납입한도금액내 자유불입.단 2회차부터는 매월 입금합계액이 가입한도의 10/100 초과할수 없음)",
         "max_limit": null,
-        "dcls_strt_day": "20261221",
+        "dcls_strt_day": "20261223",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612211300"
+        "fin_co_subm_day": "202612230805"
       },
       {
         "dcls_month": "202612",
@@ -1703,9 +1703,9 @@
         "join_member": "제한없음",
         "etc_note": "없음",
         "max_limit": null,
-        "dcls_strt_day": "20261221",
+        "dcls_strt_day": "20261223",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612211300"
+        "fin_co_subm_day": "202612231005"
       }
     ],
     "optionList": [
@@ -7334,8 +7334,8 @@
         "rsrv_type": "F",
         "rsrv_type_nm": "자유적립식",
         "save_trm": "12",
-        "intr_rate": 3.95,
-        "intr_rate2": 3.95
+        "intr_rate": 3.8,
+        "intr_rate2": 3.8
       },
       {
         "dcls_month": "202612",
@@ -7430,8 +7430,8 @@
         "rsrv_type": "F",
         "rsrv_type_nm": "자유적립식",
         "save_trm": "12",
-        "intr_rate": 3.95,
-        "intr_rate2": 3.95
+        "intr_rate": 3.8,
+        "intr_rate2": 3.8
       },
       {
         "dcls_month": "202612",
@@ -7514,8 +7514,8 @@
         "rsrv_type": "F",
         "rsrv_type_nm": "자유적립식",
         "save_trm": "12",
-        "intr_rate": 3.95,
-        "intr_rate2": 3.95
+        "intr_rate": 3.8,
+        "intr_rate2": 3.8
       },
       {
         "dcls_month": "202612",
