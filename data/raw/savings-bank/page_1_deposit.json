@@ -1159,9 +1159,9 @@
         "join_member": "제한없음",
         "etc_note": "* 하루만 맡겨도 기본금리 적용, 만기시에는 추가금리가 더해지는 정기예금\n*중도해지이율 : 기본금리\n*만기해지이율 : 기본금리+추가금리",
         "max_limit": null,
-        "dcls_strt_day": "20261221",
+        "dcls_strt_day": "20261224",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612211300"
+        "fin_co_subm_day": "202612240857"
       },
       {
         "dcls_month": "202612",
@@ -1176,9 +1176,9 @@
         "join_member": "제한없음",
         "etc_note": "* 하루만 맡겨도 기본금리 적용, 만기시에는 추가금리가 더해지는 정기예금\n*중도해지이율 : 기본금리\n*만기해지이율 : 기본금리+추가금리",
         "max_limit": null,
-        "dcls_strt_day": "20261221",
+        "dcls_strt_day": "20261224",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612211300"
+        "fin_co_subm_day": "202612240857"
       },
       {
         "dcls_month": "202612",
@@ -5946,8 +5946,8 @@
         "intr_rate_type": "M",
         "intr_rate_type_nm": "복리",
         "save_trm": "12",
-        "intr_rate": 2.65,
-        "intr_rate2": 4.15
+        "intr_rate": 2.6,
+        "intr_rate2": 4.1
       },
       {
         "dcls_month": "202612",
@@ -5956,8 +5956,8 @@
         "intr_rate_type": "M",
         "intr_rate_type_nm": "복리",
         "save_trm": "24",
-        "intr_rate": 2.8,
-        "intr_rate2": 4.3
+        "intr_rate": 2.7,
+        "intr_rate2": 4.2
       },
       {
         "dcls_month": "202612",
@@ -5986,8 +5986,8 @@
         "intr_rate_type": "M",
         "intr_rate_type_nm": "복리",
         "save_trm": "12",
-        "intr_rate": 2.65,
-        "intr_rate2": 4.15
+        "intr_rate": 2.6,
+        "intr_rate2": 4.1
       },
       {
         "dcls_month": "202612",
@@ -5996,8 +5996,8 @@
         "intr_rate_type": "M",
         "intr_rate_type_nm": "복리",
         "save_trm": "24",
-        "intr_rate": 2.8,
-        "intr_rate2": 4.3
+        "intr_rate": 2.7,
+        "intr_rate2": 4.2
       },
       {
         "dcls_month": "202612",

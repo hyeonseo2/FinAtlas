@@ -258,9 +258,9 @@
         "join_member": "제한없음",
         "etc_note": "스마트폰 및 인터넷 전용가입",
         "max_limit": 1000000000,
-        "dcls_strt_day": "20261221",
+        "dcls_strt_day": "20261224",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612211300"
+        "fin_co_subm_day": "202612241040"
       },
       {
         "dcls_month": "202612",
@@ -275,9 +275,9 @@
         "join_member": "제한없음",
         "etc_note": "없음",
         "max_limit": 1000000000,
-        "dcls_strt_day": "20261221",
+        "dcls_strt_day": "20261224",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612211300"
+        "fin_co_subm_day": "202612241040"
       },
       {
         "dcls_month": "202612",
@@ -292,9 +292,9 @@
         "join_member": "제한없음",
         "etc_note": "없음",
         "max_limit": 1000000000,
-        "dcls_strt_day": "20261221",
+        "dcls_strt_day": "20261224",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612211300"
+        "fin_co_subm_day": "202612241040"
       },
       {
         "dcls_month": "202612",
@@ -1161,7 +1161,7 @@
         "max_limit": null,
         "dcls_strt_day": "20261224",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612240823"
+        "fin_co_subm_day": "202612240924"
       },
       {
         "dcls_month": "202612",
@@ -1178,7 +1178,7 @@
         "max_limit": null,
         "dcls_strt_day": "20261224",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612240823"
+        "fin_co_subm_day": "202612240924"
       },
       {
         "dcls_month": "202612",
@@ -1195,7 +1195,7 @@
         "max_limit": null,
         "dcls_strt_day": "20261224",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612240823"
+        "fin_co_subm_day": "202612240924"
       },
       {
         "dcls_month": "202612",
@@ -2546,8 +2546,8 @@
         "intr_rate_type": "S",
         "intr_rate_type_nm": "단리",
         "save_trm": "12",
-        "intr_rate": 4.22,
-        "intr_rate2": 4.22
+        "intr_rate": 4.2,
+        "intr_rate2": 4.2
       },
       {
         "dcls_month": "202612",
@@ -2606,8 +2606,8 @@
         "intr_rate_type": "M",
         "intr_rate_type_nm": "복리",
         "save_trm": "12",
-        "intr_rate": 4.22,
-        "intr_rate2": 4.22
+        "intr_rate": 4.2,
+        "intr_rate2": 4.2
       },
       {
         "dcls_month": "202612",
@@ -6346,8 +6346,8 @@
         "intr_rate_type": "S",
         "intr_rate_type_nm": "단리",
         "save_trm": "12",
-        "intr_rate": 4.12,
-        "intr_rate2": 4.12
+        "intr_rate": 4.05,
+        "intr_rate2": 4.05
       },
       {
         "dcls_month": "202612",
@@ -6406,8 +6406,8 @@
         "intr_rate_type": "M",
         "intr_rate_type_nm": "복리",
         "save_trm": "12",
-        "intr_rate": 4.12,
-        "intr_rate2": 4.12
+        "intr_rate": 4.05,
+        "intr_rate2": 4.05
       },
       {
         "dcls_month": "202612",
@@ -6466,8 +6466,8 @@
         "intr_rate_type": "S",
         "intr_rate_type_nm": "단리",
         "save_trm": "12",
-        "intr_rate": 4.12,
-        "intr_rate2": 4.12
+        "intr_rate": 4.05,
+        "intr_rate2": 4.05
       },
       {
         "dcls_month": "202612",
@@ -6526,8 +6526,8 @@
         "intr_rate_type": "M",
         "intr_rate_type_nm": "복리",
         "save_trm": "12",
-        "intr_rate": 4.12,
-        "intr_rate2": 4.12
+        "intr_rate": 4.05,
+        "intr_rate2": 4.05
       },
       {
         "dcls_month": "202612",
@@ -6586,8 +6586,8 @@
         "intr_rate_type": "S",
         "intr_rate_type_nm": "단리",
         "save_trm": "12",
-        "intr_rate": 4.12,
-        "intr_rate2": 4.12
+        "intr_rate": 4.05,
+        "intr_rate2": 4.05
       },
       {
         "dcls_month": "202612",
@@ -6646,8 +6646,8 @@
         "intr_rate_type": "M",
         "intr_rate_type_nm": "복리",
         "save_trm": "12",
-        "intr_rate": 4.12,
-        "intr_rate2": 4.12
+        "intr_rate": 4.05,
+        "intr_rate2": 4.05
       },
       {
         "dcls_month": "202612",
