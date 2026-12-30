@@ -1,46 +1,12 @@
 {
   "result": {
     "prdt_div": "D",
-    "total_count": 396,
+    "total_count": 394,
     "max_page_no": 4,
     "now_page_no": 4,
     "err_cd": "000",
     "err_msg": "정상",
     "baseList": [
-      {
-        "dcls_month": "202612",
-        "fin_co_no": "0010562",
-        "fin_prdt_cd": "240003",
-        "kor_co_nm": "오성저축은행",
-        "fin_prdt_nm": "회전식정기예금",
-        "join_way": "영업점",
-        "mtrt_int": "1개월이하-약정금리와 기준금리 중 낮은금리\n1개월초과-보통예금이율",
-        "spcl_cnd": "없음",
-        "join_deny": "1",
-        "join_member": "제한없음",
-        "etc_note": "없음",
-        "max_limit": null,
-        "dcls_strt_day": "20261221",
-        "dcls_end_day": null,
-        "fin_co_subm_day": "202612211300"
-      },
-      {
-        "dcls_month": "202612",
-        "fin_co_no": "0010562",
-        "fin_prdt_cd": "240004",
-        "kor_co_nm": "오성저축은행",
-        "fin_prdt_nm": "회전식정기예금 (비대면)",
-        "join_way": "인터넷,스마트폰",
-        "mtrt_int": "1개월이하-약정금리와 기준금리 중 낮은금리\n1개월초과-보통예금이율",
-        "spcl_cnd": "없음",
-        "join_deny": "1",
-        "join_member": "제한없음",
-        "etc_note": "없음",
-        "max_limit": null,
-        "dcls_strt_day": "20261221",
-        "dcls_end_day": null,
-        "fin_co_subm_day": "202612211300"
-      },
       {
         "dcls_month": "202612",
         "fin_co_no": "0010562",
@@ -343,9 +309,9 @@
         "join_member": "제한없음(단, 비거주자 외국인 제외)",
         "etc_note": "제한없음",
         "max_limit": null,
-        "dcls_strt_day": "20261221",
+        "dcls_strt_day": "20261230",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612211300"
+        "fin_co_subm_day": "202612300822"
       },
       {
         "dcls_month": "202612",
@@ -819,9 +785,9 @@
         "join_member": "모든고객",
         "etc_note": "없음",
         "max_limit": null,
-        "dcls_strt_day": "20261221",
+        "dcls_strt_day": "20261230",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612211300"
+        "fin_co_subm_day": "202612300758"
       },
       {
         "dcls_month": "202612",
@@ -836,9 +802,9 @@
         "join_member": "스마트뱅크 가입고객",
         "etc_note": "가입채널 제한 (모바일앱전용상품)",
         "max_limit": null,
-        "dcls_strt_day": "20261221",
+        "dcls_strt_day": "20261230",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612211300"
+        "fin_co_subm_day": "202612300758"
       },
       {
         "dcls_month": "202612",
@@ -904,9 +870,9 @@
         "join_member": "스마트뱅크 가입고객",
         "etc_note": "가입채널 제한 (모바일앱전용상품)",
         "max_limit": null,
-        "dcls_strt_day": "20261221",
+        "dcls_strt_day": "20261230",
         "dcls_end_day": null,
-        "fin_co_subm_day": "202612211300"
+        "fin_co_subm_day": "202612300758"
       },
       {
         "dcls_month": "202612",
@@ -1641,46 +1607,6 @@
       }
     ],
     "optionList": [
-      {
-        "dcls_month": "202612",
-        "fin_co_no": "0010562",
-        "fin_prdt_cd": "240003",
-        "intr_rate_type": "S",
-        "intr_rate_type_nm": "단리",
-        "save_trm": "12",
-        "intr_rate": 3.9,
-        "intr_rate2": 3.9
-      },
-      {
-        "dcls_month": "202612",
-        "fin_co_no": "0010562",
-        "fin_prdt_cd": "240003",
-        "intr_rate_type": "M",
-        "intr_rate_type_nm": "복리",
-        "save_trm": "12",
-        "intr_rate": 3.9,
-        "intr_rate2": 3.9
-      },
-      {
-        "dcls_month": "202612",
-        "fin_co_no": "0010562",
-        "fin_prdt_cd": "240004",
-        "intr_rate_type": "S",
-        "intr_rate_type_nm": "단리",
-        "save_trm": "12",
-        "intr_rate": 3.9,
-        "intr_rate2": 3.9
-      },
-      {
-        "dcls_month": "202612",
-        "fin_co_no": "0010562",
-        "fin_prdt_cd": "240004",
-        "intr_rate_type": "M",
-        "intr_rate_type_nm": "복리",
-        "save_trm": "12",
-        "intr_rate": 3.9,
-        "intr_rate2": 3.9
-      },
       {
         "dcls_month": "202612",
         "fin_co_no": "0010562",
@@ -2838,8 +2764,8 @@
         "intr_rate_type": "S",
         "intr_rate_type_nm": "단리",
         "save_trm": "12",
-        "intr_rate": 4.22,
-        "intr_rate2": 4.22
+        "intr_rate": 4.15,
+        "intr_rate2": 4.15
       },
       {
         "dcls_month": "202612",
@@ -2898,8 +2824,8 @@
         "intr_rate_type": "M",
         "intr_rate_type_nm": "복리",
         "save_trm": "12",
-        "intr_rate": 4.22,
-        "intr_rate2": 4.22
+        "intr_rate": 4.15,
+        "intr_rate2": 4.15
       },
       {
         "dcls_month": "202612",
@@ -4898,8 +4824,8 @@
         "intr_rate_type": "S",
         "intr_rate_type_nm": "단리",
         "save_trm": "6",
-        "intr_rate": 4.05,
-        "intr_rate2": 4.05
+        "intr_rate": 3,
+        "intr_rate2": 3
       },
       {
         "dcls_month": "202612",
@@ -4948,8 +4874,8 @@
         "intr_rate_type": "M",
         "intr_rate_type_nm": "복리",
         "save_trm": "6",
-        "intr_rate": 4.05,
-        "intr_rate2": 4.05
+        "intr_rate": 3,
+        "intr_rate2": 3
       },
       {
         "dcls_month": "202612",
@@ -4998,8 +4924,8 @@
         "intr_rate_type": "S",
         "intr_rate_type_nm": "단리",
         "save_trm": "6",
-        "intr_rate": 4.15,
-        "intr_rate2": 4.15
+        "intr_rate": 3,
+        "intr_rate2": 3
       },
       {
         "dcls_month": "202612",
@@ -5008,8 +4934,8 @@
         "intr_rate_type": "S",
         "intr_rate_type_nm": "단리",
         "save_trm": "12",
-        "intr_rate": 4.13,
-        "intr_rate2": 4.13
+        "intr_rate": 4.05,
+        "intr_rate2": 4.05
       },
       {
         "dcls_month": "202612",
@@ -5048,8 +4974,8 @@
         "intr_rate_type": "M",
         "intr_rate_type_nm": "복리",
         "save_trm": "6",
-        "intr_rate": 4.15,
-        "intr_rate2": 4.15
+        "intr_rate": 3,
+        "intr_rate2": 3
       },
       {
         "dcls_month": "202612",
@@ -5058,8 +4984,8 @@
         "intr_rate_type": "M",
         "intr_rate_type_nm": "복리",
         "save_trm": "12",
-        "intr_rate": 4.13,
-        "intr_rate2": 4.13
+        "intr_rate": 4.05,
+        "intr_rate2": 4.05
       },
       {
         "dcls_month": "202612",
@@ -5228,8 +5154,8 @@
         "intr_rate_type": "S",
         "intr_rate_type_nm": "단리",
         "save_trm": "12",
-        "intr_rate": 4.13,
-        "intr_rate2": 4.13
+        "intr_rate": 4.05,
+        "intr_rate2": 4.05
       },
       {
         "dcls_month": "202612",
@@ -5238,8 +5164,8 @@
         "intr_rate_type": "M",
         "intr_rate_type_nm": "복리",
         "save_trm": "12",
-        "intr_rate": 4.13,
-        "intr_rate2": 4.13
+        "intr_rate": 4.05,
+        "intr_rate2": 4.05
       },
       {
         "dcls_month": "202612",
